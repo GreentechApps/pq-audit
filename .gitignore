@@ -1,0 +1,6 @@
+# Keep your own inventory and results private
+hosts.txt
+*.hosts.txt
+reports/
+report*.md
+*.log

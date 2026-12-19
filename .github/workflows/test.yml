@@ -1,0 +1,30 @@
+name: test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly: catches drift in the public endpoints used by --online
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Debian 13 ships OpenSSL 3.5, which the tool needs for ML-KEM
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends openssl curl openssh-client python3 shellcheck ca-certificates
+          openssl version
+      - name: ShellCheck
+        run: shellcheck pq-audit.sh tests/run.sh
+      - name: Offline tests
+        run: tests/run.sh
+      - name: Online tests
+        # depends on third-party hosts; informative, not blocking
+        continue-on-error: true
+        run: tests/run.sh --online

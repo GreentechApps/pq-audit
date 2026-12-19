@@ -1,0 +1,6 @@
+# One target per line. Comments with #.
+#   host                  -> TLS 443 + SSH 22
+#   host:8443             -> TLS on 8443
+#   name=1.2.3.4          -> connect to 1.2.3.4 but send SNI "name" (origin behind a CDN)
+example.com
+www.example.com=203.0.113.10
