@@ -15,10 +15,10 @@ a UK charity. If it helps you, please consider [supporting our work](https://gta
 ```console
 $ ./pq-audit.sh cloudflare.com www.baidu.com
 PROTO ENDPOINT                                      RESULT       NEGOTIATED                   NOTES
-TLS  cloudflare.com:443                            PQ           X25519MLKEM768               (Cloudflare edge)
-SSH  cloudflare.com:22                             UNREACHABLE                               timed out
-TLS  www.baidu.com:443                             CLASSICAL    prime256v1                   TLSv1.2 only; PQ needs TLS 1.3
-SSH  www.baidu.com:22                              UNREACHABLE                               timed out
+TLS   cloudflare.com:443                            PQ           X25519MLKEM768               (Cloudflare edge)
+SSH   cloudflare.com:22                             UNREACHABLE                               timed out
+TLS   www.baidu.com:443                             CLASSICAL    prime256v1                   TLSv1.2 only; PQ needs TLS 1.3
+SSH   www.baidu.com:22                              UNREACHABLE                               timed out
 ```
 
 ---

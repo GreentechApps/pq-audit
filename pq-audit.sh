@@ -157,9 +157,9 @@ if [ $MARKDOWN = 1 ]; then
     case $c in PQ) c="✅ PQ";; CLASSICAL) c="❌ classical";; *) c="⚪ unreachable";; esac
     echo "| $a | $b | $c | $d | $e |"; done
 else
-  printf '%-4s %-45s %-12s %-28s %s\n' PROTO ENDPOINT RESULT NEGOTIATED NOTES
+  printf '%-5s %-45s %-12s %-28s %s\n' PROTO ENDPOINT RESULT NEGOTIATED NOTES
   for r in "${rows[@]}"; do IFS='|' read -r a b c d e <<<"$r"
-    printf '%-4s %-45s %-12s %-28s %s\n' "$a" "$b" "$c" "$d" "$e"; done
+    printf '%-5s %-45s %-12s %-28s %s\n' "$a" "$b" "$c" "$d" "$e"; done
 fi
 cat >&2 <<'EOF'
 
